@@ -9,3 +9,5 @@ def randomising()
 
     b = random.choice(game_data.data)
     print(f"Compare A: {a['name']}, a {a['description']}, from {a['country']}")
+    
+randomising
