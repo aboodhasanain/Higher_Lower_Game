@@ -15,9 +15,11 @@ list.append(a_info)
 list.append(b_info)
 print(list)
 
-#Showing the 2 random elemnts in the list:
+#Showing the 2 random elemnts in the list and printing the logos:
+print(art.logo)
 def comparison():
     print(f"Compare A: {list[0]}")
+    print(art.vs)
     print(f"Against B: {list[1]}")
 comparison()
 
