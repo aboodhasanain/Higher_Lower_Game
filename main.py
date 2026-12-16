@@ -21,10 +21,12 @@ def comparison():
     print(f"Against B: {list[1]}")
 comparison()
 
-#Asking for input-1:
+#Asking for input-1 and increasing the score::
 selection = input("Who has more followers? Type 'A' or 'B': ").upper()
 score = 0
-def test():
+
+#The logic of the game:
+def game():
     global a,b,score
     if selection == "A" and a["follower_count"] > b["follower_count"]:
         list.pop(0)
@@ -48,13 +50,12 @@ def test():
         print(f"Sorry, that's wrong. Final score: {score}")
         return False
 
-
-#
-Condition = test()
+#Loop to keep the game running, until the user answers wrongly:
+Condition = game()
 while Condition == True:
     print(f"You're right! Current score: {score}.")
     comparison()
     selection = input("Who has more followers? Type 'A' or 'B': ").upper()
-    Condition = test()
+    Condition = game()
 
 
