@@ -3,11 +3,58 @@ import random
 import game_data
 
 #Random data
-def randomising():
-    a = random.choice(game_data.data)
-    print(f"Compare A: {a['name']}, a {a['description']}, from {a['country']}")
+a = random.choice(game_data.data)
+a_info = f"{a['name']}, {a['follower_count']}, a {a['description']}, from {a['country']}"
 
-    b = random.choice(game_data.data)
-    print(f"Compare b: {b['name']}, a {b['description']}, from {b['country']}")
+b = random.choice(game_data.data)
+b_info = f"{b['name']}, {b['follower_count']}, a {b['description']}, from {b['country']}"
 
-randomising()
+#List to add elemts in it:
+list = []
+list.append(a_info)
+list.append(b_info)
+print(list)
+
+#Showing the 2 random elemnts in the list:
+def comparison():
+    print(f"Compare A: {list[0]}")
+    print(f"Against B: {list[1]}")
+comparison()
+
+#Asking for input-1:
+selection = input("Who has more followers? Type 'A' or 'B': ").upper()
+score = 0
+def test():
+    global a,b,score
+    if selection == "A" and a["follower_count"] > b["follower_count"]:
+        list.pop(0)
+        a = b
+        b = random.choice(game_data.data)
+        b_info = f"{b['name']}, {b['follower_count']}, a {b['description']}, from {b['country']}"
+        list.append(b_info)
+        score = score + 1
+        return True
+
+    elif selection == "B" and b["follower_count"] > a["follower_count"]:
+        list.pop(0)
+        a = b
+        b = random.choice(game_data.data)
+        b_info = f"{b['name']}, {b['follower_count']}, a {b['description']}, from {b['country']}"
+        list.append(b_info)
+        score = score + 1
+        return True
+
+    else:
+        print(f"Sorry, that's wrong. Final score: {score}")
+        return False
+
+
+#
+Condition = test()
+while Condition == True:
+    print(f"You're right! Current score: {score}.")
+    comparison()
+    selection = input("Who has more followers? Type 'A' or 'B': ").upper()
+    Condition = test()
+
+
